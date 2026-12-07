@@ -1,0 +1,142 @@
+Rotation memory in J-space, driven by J-space turning. Written before any real run:
+  P28: angles beat vectors: the rotation memory beats the delta-rule memory of the same size. Per-article bootstrap 95% interval of (vector - rotation) held-out loss on
+       windows 2+ above 0, and the mean at least 5% of the window gap; in two of three families.
+  P29: the planes matter: rotation beats the same angles in random planes. Per-article bootstrap 95% interval of (wrong_planes - rotation) held-out loss on
+       windows 2+ above 0, and the mean at least 5% of the window gap; in two of three families.
+  P30: how adds to where: where+rotation beats where alone. Per-article bootstrap 95% interval of (where - where+rotation) held-out loss on
+       windows 2+ above 0, and the mean at least 5% of the window gap; in two of three families.
+[Qwen3-1.7B] loading Qwen/Qwen3-1.7B
+[Qwen3-1.7B] J-lens: ..\MathematicalQualiaClaude2\runs\Qwen3-1.7B\jlens_Qwen3-1.7B_broad_n32.pt
+[Qwen3-1.7B] 28 layers; floors [11, 18, 25] (time constants (20.0, 100.0, 500.0) tokens) -> injection at h_7; window 128 tokens, documents of 1024; 2000 training, 240 held-out documents from 109 articles
+[Qwen3-1.7B] stillest words (landmarks): porno, favour, colour, nullptr, fuck, crusher, opin, xml, centre, veter, cfg, strt, scient, mysql, citiz, lawy, indust, sexy, csv, advoc
+[Qwen3-1.7B] most turning words:        par, str, fall, out, left, leads, per, dis, leading, more, bar, pro, over, his, lead, him, led, off, she, her
+[Qwen3-1.7B] floor 11: K=256 directions hold 98% of the lens energy; downward map 11->7: mean cos raw 0.45 -> rotated 0.98
+[Qwen3-1.7B] floor 18: K=256 directions hold 93% of the lens energy; downward map 18->7: mean cos raw 0.23 -> rotated 0.94
+[Qwen3-1.7B] floor 25: K=256 directions hold 68% of the lens energy; downward map 25->7: mean cos raw 0.16 -> rotated 0.74
+[Qwen3-1.7B] floor 11: Oja frame k=32 on 65,216 J-space changes; max |FF^T - I| = 0.0009 (no re-orthonormalisation); agreement with the top-32 PCA subspace of the changes 0.866
+[Qwen3-1.7B] floor 18: Oja frame k=32 on 65,216 J-space changes; max |FF^T - I| = 0.0009 (no re-orthonormalisation); agreement with the top-32 PCA subspace of the changes 0.805
+[Qwen3-1.7B] floor 25: Oja frame k=32 on 65,216 J-space changes; max |FF^T - I| = 0.0008 (no re-orthonormalisation); agreement with the top-32 PCA subspace of the changes 0.767
+[Qwen3-1.7B] floor 11: the still words keep 12% of their J-space energy inside the change frame; 4 landmark directions removed from the turning memory
+[Qwen3-1.7B] floor 18: the still words keep 32% of their J-space energy inside the change frame; 4 landmark directions removed from the turning memory
+[Qwen3-1.7B] floor 25: the still words keep 23% of their J-space energy inside the change frame; 4 landmark directions removed from the turning memory
+[Qwen3-1.7B] turning memory spectral norm (median per floor): 0.082, 0.048, 0.043  -> theta starts at its inverse
+  adapter: 22,533 trained parameters, 600 steps
+    adapter            step    50/600  loss 2.8899  gates 0.901 0.500  theta x1.00 1.00 1.00  64s
+    adapter            step   100/600  loss 3.0049  gates 0.703 0.500  theta x1.00 1.00 1.00  128s
+    adapter            step   150/600  loss 2.8517  gates 0.635 0.500  theta x1.00 1.00 1.00  193s
+    adapter            step   200/600  loss 2.9265  gates 0.677 0.500  theta x1.00 1.00 1.00  258s
+    adapter            step   250/600  loss 2.9641  gates 0.631 0.500  theta x1.00 1.00 1.00  319s
+    adapter            step   300/600  loss 2.9081  gates 0.640 0.500  theta x1.00 1.00 1.00  381s
+    adapter            step   350/600  loss 2.8713  gates 0.547 0.500  theta x1.00 1.00 1.00  445s
+    adapter            step   400/600  loss 2.8537  gates 0.551 0.500  theta x1.00 1.00 1.00  507s
+    adapter            step   450/600  loss 2.8614  gates 0.508 0.500  theta x1.00 1.00 1.00  568s
+    adapter            step   500/600  loss 2.8882  gates 0.561 0.500  theta x1.00 1.00 1.00  629s
+    adapter            step   550/600  loss 2.9188  gates 0.568 0.500  theta x1.00 1.00 1.00  690s
+    adapter            step   600/600  loss 2.9140  gates 0.505 0.500  theta x1.00 1.00 1.00  752s
+    held-out (windows 2+): frozen windowed 3.2381   adapter 3.0622   full context 2.7266   memory-path weight per floor 0.00 0.00 0.00
+  where: 22,533 trained parameters, 600 steps
+    where              step    50/600  loss 2.8840  gates 0.883 0.866  theta x1.00 1.00 1.00  53s
+    where              step   100/600  loss 3.0008  gates 0.652 0.655  theta x1.00 1.00 1.00  105s
+    where              step   150/600  loss 2.8448  gates 0.584 0.549  theta x1.00 1.00 1.00  158s
+    where              step   200/600  loss 2.9148  gates 0.630 0.571  theta x1.00 1.00 1.00  210s
+    where              step   250/600  loss 2.9531  gates 0.630 0.491  theta x1.00 1.00 1.00  262s
+    where              step   300/600  loss 2.8961  gates 0.610 0.585  theta x1.00 1.00 1.00  314s
+    where              step   350/600  loss 2.8562  gates 0.530 0.485  theta x1.00 1.00 1.00  367s
+    where              step   400/600  loss 2.8401  gates 0.520 0.503  theta x1.00 1.00 1.00  422s
+    where              step   450/600  loss 2.8474  gates 0.487 0.472  theta x1.00 1.00 1.00  474s
+    where              step   500/600  loss 2.8748  gates 0.526 0.438  theta x1.00 1.00 1.00  525s
+    where              step   550/600  loss 2.9039  gates 0.549 0.526  theta x1.00 1.00 1.00  577s
+    where              step   600/600  loss 2.8993  gates 0.480 0.536  theta x1.00 1.00 1.00  629s
+    held-out (windows 2+): frozen windowed 3.2381   where 3.0459   full context 2.7266   memory-path weight per floor 0.48 0.52 0.51
+  vector: 22,533 trained parameters, 600 steps
+    vector             step    50/600  loss 2.8824  gates 0.821 0.723  theta x1.00 1.00 1.00  54s
+    vector             step   100/600  loss 3.0028  gates 0.563 0.496  theta x1.00 1.00 1.00  105s
+    vector             step   150/600  loss 2.8479  gates 0.518 0.394  theta x1.00 1.00 1.00  158s
+    vector             step   200/600  loss 2.9207  gates 0.559 0.417  theta x1.00 1.00 1.00  212s
+    vector             step   250/600  loss 2.9565  gates 0.518 0.424  theta x1.00 1.00 1.00  269s
+    vector             step   300/600  loss 2.9007  gates 0.527 0.441  theta x1.00 1.00 1.00  325s
+    vector             step   350/600  loss 2.8620  gates 0.455 0.408  theta x1.00 1.00 1.00  381s
+    vector             step   400/600  loss 2.8465  gates 0.431 0.415  theta x1.00 1.00 1.00  438s
+    vector             step   450/600  loss 2.8531  gates 0.428 0.371  theta x1.00 1.00 1.00  497s
+    vector             step   500/600  loss 2.8798  gates 0.493 0.342  theta x1.00 1.00 1.00  553s
+    vector             step   550/600  loss 2.9084  gates 0.471 0.447  theta x1.00 1.00 1.00  606s
+    vector             step   600/600  loss 2.9040  gates 0.409 0.433  theta x1.00 1.00 1.00  659s
+    held-out (windows 2+): frozen windowed 3.2381   vector 3.0524   full context 2.7266   memory-path weight per floor 0.60 0.55 0.53
+  rotation: 22,533 trained parameters, 600 steps
+    rotation           step    50/600  loss 2.8864  gates 0.893 0.781  theta x0.99 0.99 1.00  59s
+    rotation           step   100/600  loss 3.0047  gates 0.697 0.294  theta x0.98 0.98 0.99  117s
+    rotation           step   150/600  loss 2.8507  gates 0.629 0.264  theta x0.98 0.99 1.00  175s
+    rotation           step   200/600  loss 2.9252  gates 0.682 0.213  theta x0.98 0.99 1.00  232s
+    rotation           step   250/600  loss 2.9629  gates 0.631 0.264  theta x0.98 0.99 1.00  290s
+    rotation           step   300/600  loss 2.9061  gates 0.644 0.208  theta x0.98 0.99 1.01  348s
+    rotation           step   350/600  loss 2.8691  gates 0.554 0.200  theta x0.98 1.00 1.02  407s
+    rotation           step   400/600  loss 2.8517  gates 0.555 0.206  theta x0.98 1.00 1.02  467s
+    rotation           step   450/600  loss 2.8591  gates 0.511 0.179  theta x0.98 1.00 1.02  526s
+    rotation           step   500/600  loss 2.8853  gates 0.566 0.159  theta x0.98 1.00 1.03  586s
+    rotation           step   550/600  loss 2.9161  gates 0.577 0.192  theta x0.98 1.00 1.03  641s
+    rotation           step   600/600  loss 2.9115  gates 0.508 0.205  theta x0.98 1.00 1.03  696s
+    held-out (windows 2+): frozen windowed 3.2381   rotation 3.0603   full context 2.7266   memory-path weight per floor 0.45 0.50 0.59
+  wrong_planes: 22,533 trained parameters, 600 steps
+    wrong_planes       step    50/600  loss 2.8875  gates 0.898 0.796  theta x0.99 1.00 1.01  54s
+    wrong_planes       step   100/600  loss 3.0040  gates 0.685 0.487  theta x0.98 0.98 1.03  110s
+    wrong_planes       step   150/600  loss 2.8496  gates 0.644 0.285  theta x0.98 0.99 1.04  165s
+    wrong_planes       step   200/600  loss 2.9250  gates 0.670 0.296  theta x0.96 0.99 1.05  219s
+    wrong_planes       step   250/600  loss 2.9619  gates 0.637 0.210  theta x0.95 0.99 1.06  272s
+    wrong_planes       step   300/600  loss 2.9065  gates 0.647 0.183  theta x0.95 0.99 1.06  326s
+    wrong_planes       step   350/600  loss 2.8681  gates 0.547 0.220  theta x0.95 0.99 1.07  380s
+    wrong_planes       step   400/600  loss 2.8511  gates 0.551 0.265  theta x0.94 0.99 1.07  436s
+    wrong_planes       step   450/600  loss 2.8589  gates 0.502 0.255  theta x0.94 0.99 1.08  492s
+    wrong_planes       step   500/600  loss 2.8848  gates 0.548 0.260  theta x0.94 0.99 1.08  548s
+    wrong_planes       step   550/600  loss 2.9160  gates 0.578 0.221  theta x0.94 0.99 1.08  601s
+    wrong_planes       step   600/600  loss 2.9109  gates 0.514 0.224  theta x0.94 0.99 1.08  656s
+    held-out (windows 2+): frozen windowed 3.2381   wrong_planes 3.0602   full context 2.7266   memory-path weight per floor 0.48 0.56 0.74
+  where+vector: 22,533 trained parameters, 600 steps
+    where+vector       step    50/600  loss 2.8796  gates 0.817 0.675  theta x1.00 1.00 1.00  54s
+    where+vector       step   100/600  loss 3.0009  gates 0.572 0.457  theta x1.00 1.00 1.00  109s
+    where+vector       step   150/600  loss 2.8441  gates 0.515 0.369  theta x1.00 1.00 1.00  163s
+    where+vector       step   200/600  loss 2.9142  gates 0.566 0.352  theta x1.00 1.00 1.00  218s
+    where+vector       step   250/600  loss 2.9499  gates 0.553 0.357  theta x1.00 1.00 1.00  271s
+    where+vector       step   300/600  loss 2.8943  gates 0.546 0.410  theta x1.00 1.00 1.00  326s
+    where+vector       step   350/600  loss 2.8541  gates 0.476 0.370  theta x1.00 1.00 1.00  380s
+    where+vector       step   400/600  loss 2.8384  gates 0.465 0.359  theta x1.00 1.00 1.00  432s
+    where+vector       step   450/600  loss 2.8451  gates 0.452 0.331  theta x1.00 1.00 1.00  485s
+    where+vector       step   500/600  loss 2.8713  gates 0.508 0.298  theta x1.00 1.00 1.00  540s
+    where+vector       step   550/600  loss 2.9006  gates 0.508 0.397  theta x1.00 1.00 1.00  596s
+    where+vector       step   600/600  loss 2.8958  gates 0.443 0.377  theta x1.00 1.00 1.00  648s
+    held-out (windows 2+): frozen windowed 3.2381   where+vector 3.0434   full context 2.7266   memory-path weight per floor 0.74 0.73 0.68
+  where+rotation: 22,533 trained parameters, 600 steps
+    where+rotation     step    50/600  loss 2.8823  gates 0.876 0.831  theta x0.99 0.99 1.00  64s
+    where+rotation     step   100/600  loss 3.0009  gates 0.643 0.591  theta x0.99 0.98 0.98  127s
+    where+rotation     step   150/600  loss 2.8446  gates 0.566 0.520  theta x0.99 0.98 0.97  189s
+    where+rotation     step   200/600  loss 2.9152  gates 0.626 0.500  theta x0.99 0.97 0.96  245s
+    where+rotation     step   250/600  loss 2.9528  gates 0.599 0.487  theta x0.98 0.97 0.95  299s
+    where+rotation     step   300/600  loss 2.8959  gates 0.605 0.514  theta x0.99 0.97 0.95  354s
+    where+rotation     step   350/600  loss 2.8554  gates 0.520 0.435  theta x0.99 0.97 0.95  409s
+    where+rotation     step   400/600  loss 2.8397  gates 0.510 0.443  theta x0.98 0.97 0.95  463s
+    where+rotation     step   450/600  loss 2.8470  gates 0.479 0.409  theta x0.98 0.97 0.95  517s
+    where+rotation     step   500/600  loss 2.8736  gates 0.528 0.391  theta x0.98 0.97 0.95  571s
+    where+rotation     step   550/600  loss 2.9021  gates 0.542 0.477  theta x0.98 0.97 0.95  625s
+    where+rotation     step   600/600  loss 2.8978  gates 0.466 0.480  theta x0.98 0.97 0.95  681s
+    held-out (windows 2+): frozen windowed 3.2381   where+rotation 3.0452   full context 2.7266   memory-path weight per floor 0.70 0.72 0.71
+  Qwen3-1.7B:
+     window gap (frozen windowed - frozen full context, windows 2+): +0.5356 nats/token [+0.5081, +0.5630]
+     adapter            3.0526   share of the window gap closed beyond the adapter: +0.0%
+     where              3.0361   share of the window gap closed beyond the adapter: +3.1%
+     vector             3.0425   share of the window gap closed beyond the adapter: +1.9%
+     rotation           3.0503   share of the window gap closed beyond the adapter: +0.4%
+     wrong_planes       3.0503   share of the window gap closed beyond the adapter: +0.4%
+     where+vector       3.0333   share of the window gap closed beyond the adapter: +3.6%
+     where+rotation     3.0352   share of the window gap closed beyond the adapter: +3.2%
+     by position in the window (adapter - condition, nats/token; early positions are where the cut hurts):
+       where              0-16: +0.0825   16-64: +0.0127   64-end: +0.0023
+       vector             0-16: +0.0433   16-64: +0.0074   64-end: +0.0031
+       rotation           0-16: +0.0090   16-64: +0.0013   64-end: +0.0006
+       wrong_planes       0-16: +0.0103   16-64: +0.0012   64-end: +0.0006
+       where+vector       0-16: +0.0963   16-64: +0.0132   64-end: +0.0035
+       where+rotation     0-16: +0.0863   16-64: +0.0127   64-end: +0.0028
+     P28 vector - rotation: -0.0079 [-0.0089, -0.0069] (needs > 0 and >= 0.0268)  no
+     P29 wrong_planes - rotation: -0.0000 [-0.0005, +0.0004] (needs > 0 and >= 0.0268)  no
+     P30 where - where+rotation: +0.0009 [+0.0005, +0.0013] (needs > 0 and >= 0.0268)  no
+     (descriptive) where - where+vector: +0.0028 [+0.0021, +0.0034]
+  P28 DOES NOT HOLD (0)   P29 DOES NOT HOLD (0)   P30 DOES NOT HOLD (0)   [over 1 model(s); the rule needs two of three]
+
