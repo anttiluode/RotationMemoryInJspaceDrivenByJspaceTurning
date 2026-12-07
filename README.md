@@ -1,7 +1,7 @@
 # Rotation memory in J-space, driven by J-space turning
 
-**Status: built, plumbing-tested on tiny random models. Nothing has run on a real model yet.** The
-predictions below were written before any real run.
+**Status: run on Qwen3-1.7B (Dec 7 2026). P28, P29 and P30 all failed. See Results.** The predictions below were
+written before the run.
 
 ## The idea in one picture
 
@@ -26,6 +26,42 @@ entorhinal cortex: velocity advances a phase, and the accumulated phase is where
 | EC as three parallel bands, each tied to its own cortical network and part of the hippocampal long axis (Reznik et al. 2024) | three floors (early / middle / late workspace, the three floors in the video), each with its own memory and its own time constant (20, 100, 500 tokens) |
 | deep EC → back to cortex | the downward wire: the floor's frame → its hidden space → the fitted Procrustes rotation down to the 0.25-depth layer |
 | WhiteMatter: deep→shallow feedback works when it comes from *past* tokens and is specific to the target | every write is at least one token old by the time it is read |
+
+## Results: Qwen3-1.7B (Dec 7 2026)
+
+Held-out loss on windows 2+ (240 blocks, 109 articles). The window cut costs **0.536 nats/token**
+(frozen windowed 3.238 vs full context 2.727).
+
+| condition | loss | share of the window gap closed beyond the adapter |
+|---|---|---|
+| adapter (no memory) | 3.0526 | (baseline) |
+| where | 3.0361 | 3.1% |
+| vector | 3.0425 | 1.9% |
+| rotation | 3.0503 | 0.4% |
+| wrong_planes | 3.0503 | 0.4% |
+| where+vector | 3.0333 | 3.6% |
+| where+rotation | 3.0352 | 3.2% |
+
+- **P28 fails:** vector beats rotation (−0.0079 [−0.0089, −0.0069]).
+- **P29 fails:** rotation and the same angles in random planes are identical (−0.0000 [−0.0005, +0.0004]).
+  The planes the thought turned in carried nothing the model could use. Whatever tiny gain rotation gives comes
+  from how much turning there was, not where.
+- **P30 fails:** where+rotation beats where by +0.0009 [+0.0005, +0.0013]: real but 30x below the 5%-of-gap bar.
+
+What did carry across the cut was **where the thought was**: the drifting context closed 3.1% of the gap, almost
+all of it in the first tokens after the cut (+0.13 nats/token at positions 1–3, +0.07 at 4–15, +0.002 after 64).
+That is topic recall, and it arrived through the fixed geometry only (frame → floor → Procrustes rotation to
+layer 7). The bridge transmits; a 32-number summary per floor is just a small thing to send.
+
+**A confound to keep in view:** the no-memory adapter alone took the windowed loss from 3.238 to 3.053
+(0.19 nats/token). It did the same in window 1, which has no previous window, and at positions 64–127. So it is not
+memory. It is the frozen model being nudged toward Wikipedia's register through its own J-space (domain adaptation
+with ~11,000 effective parameters), plus a fix for the context-free first token of each window (+1.57 nats at
+position 0). All the memory comparisons above are on top of it.
+
+**Reading:** on ordinary prose, what crosses a total amnesia cut usefully is *what* the text is about, not *how* the
+thought was turning. The rotation of the J-space state from token to token looks like local churn. That is time
+turning. The weekend's discovery was depth turning, a different axis.
 
 ## The maths
 
